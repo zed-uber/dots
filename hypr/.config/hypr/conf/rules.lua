@@ -54,3 +54,16 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+hl.window_rule({
+    name  = "zen-pip",
+    match = { class = "zen", title = "Picture-in-Picture" },
+    float = true,
+    pin   = true,
+    keep_aspect_ratio = true,
+})
+
+-- Keep workspaces 1-5 alive when empty, so the bar always shows them (dimmed when empty).
+for i = 1, 5 do
+    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+end

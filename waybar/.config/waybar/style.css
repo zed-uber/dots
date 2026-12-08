@@ -27,7 +27,16 @@
 }
 
 #workspaces button.empty {
-  opacity: 0.5;
+  opacity: 0.25;
+}
+
+#custom-launcher {
+  font-size: 18px;
+  padding: 0 10px 0 4px;
+}
+
+#custom-launcher:hover {
+  color: @color4;
 }
 
 #cpu,

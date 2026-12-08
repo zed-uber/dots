@@ -1,0 +1,18 @@
+# Minimal overrides — everything else uses Noctalia defaults.
+# Full reference: https://docs.noctalia.dev/noctalia/
+
+[wallpaper]
+enabled   = true
+fill_mode = "crop"
+directory = "~/Pictures/wallpapers"
+
+[wallpaper.automation]
+enabled          = true
+interval_seconds = 1800     # rotate every 30 min
+order            = "random"
+recursive        = true
+
+[theme]
+mode             = "dark"           # dark | light | auto
+source           = "wallpaper"      # derive palette from the current wallpaper
+wallpaper_scheme = "m3-content"     # try "vibrant" or "faithful" for punchier colors

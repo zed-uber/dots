@@ -9,6 +9,10 @@
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
-hl.on("hyprland.start", function ()
-  hl.exec_cmd("waybar & hyprpaper & hypridle")
+-- hl.on("hyprland.start", function ()
+--   hl.exec_cmd("waybar & hyprpaper & hypridle")
+-- end)
+
+hl.on("hyprland.start", function()
+	hl.exec_cmd("noctalia")
 end)
