@@ -21,15 +21,5 @@ wallpaper_scheme = "m3-content"     # try "vibrant" or "faithful" for punchier c
 enable_builtin_templates = true
 builtin_ids = ["umbriel"]           # writes ~/.config/umbriel/noctalia.toml
 
-[bar]
-order = ["default"]
-
-[bar.default]
-position = "top"
-thickness = 34
-margin_ends = 0
-radius = 0                     # flat, edge to edge
-concave_edge_corners = false   # no flared corners against the screen edge
-start  = ["launcher", "wallpaper", "workspaces"]
-center = ["clock"]
-end    = ["media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+[plugins]
+enabled = ["lfdominguez/claude-sessions"]

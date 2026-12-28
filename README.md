@@ -30,11 +30,23 @@ Each directory is structured so stow symlinks it relative to `$HOME` (e.g. `umbr
 
 Then log out and pick the Umbriel session. After editing its config, check it with `umbriel config validate`.
 
+### Noctalia plugins
+
+Enabled plugins are listed in `noctalia/.config/noctalia/config.toml`, but may need downloading once on a new machine. From inside the session, run:
+
+```bash
+noctalia msg plugins enable lfdominguez/claude-sessions
+```
+
+[Claude Sessions](https://noctalia.dev/plugins/community/claude-sessions) shows Claude Code sessions and plan usage in the bar. It needs `jq` and `curl`.
+
+The bar layout and widgets live in `bar.toml`, next to `config.toml`. Check both with `noctalia config validate`.
+
 ## Dependencies
 
 ```bash
 # Desktop
-sudo pacman -S umbriel noctalia ghostty stow
+sudo pacman -S umbriel noctalia ghostty stow jq curl
 
 # Shell, editor and tools
 sudo pacman -S fish neovim fastfetch luciole btop wiremix signal-desktop

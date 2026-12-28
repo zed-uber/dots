@@ -1,0 +1,19 @@
+# Bar layout and widgets. Noctalia merges every *.toml in this folder.
+# Reference: https://docs.noctalia.dev/noctalia/bar/
+
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+thickness = 34
+margin_ends = 0
+radius = 0                     # flat, edge to edge
+concave_edge_corners = false   # no flared corners against the screen edge
+start  = ["launcher", "wallpaper", "workspaces", "claude-sessions"]
+center = ["clock"]
+end    = ["media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+# Claude Code sessions and plan usage (plugin enabled in config.toml)
+[widget.claude-sessions]
+type = "lfdominguez/claude-sessions:bar"
