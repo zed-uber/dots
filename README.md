@@ -7,6 +7,8 @@ Personal dotfiles for a Wayland desktop built on [Hyprland](https://hyprland.org
 | Directory | App |
 |-----------|-----|
 | `hypr/` | Hyprland window manager |
+| `umbriel/` | Umbriel compositor (dwindle, themed by Noctalia) |
+| `noctalia/` | Noctalia desktop shell |
 | `waybar/` | Status bar |
 | `rofi/` | App launcher |
 | `ghostty/` | Terminal emulator |
@@ -21,7 +23,7 @@ Uses [GNU Stow](https://www.gnu.org/software/stow/) to symlink configs into plac
 ```bash
 git clone <repo-url> ~/dots
 cd ~/dots
-stow hypr waybar rofi ghostty fastfetch fontconfig fish
+stow hypr umbriel noctalia waybar rofi ghostty fastfetch fontconfig fish
 ```
 
 Each directory is structured so stow symlinks it relative to `$HOME` (e.g. `hypr/.config/hypr/` becomes `~/.config/hypr/`).
