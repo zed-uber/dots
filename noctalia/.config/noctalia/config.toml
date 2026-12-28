@@ -1,6 +1,9 @@
 # Minimal overrides — everything else uses Noctalia defaults.
 # Full reference: https://docs.noctalia.dev/noctalia/
 
+[shell]
+polkit_agent = true        # graphical admin password prompts (off by default)
+
 [wallpaper]
 enabled   = true
 fill_mode = "crop"
@@ -23,8 +26,8 @@ order = ["default"]
 
 [bar.default]
 position = "top"
-thicknesss = "34"
-margin_ends = "0"
+thickness = 34
+margin_ends = 0
 start  = ["launcher", "wallpaper", "workspaces"]
 center = ["clock"]
 end    = ["media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
