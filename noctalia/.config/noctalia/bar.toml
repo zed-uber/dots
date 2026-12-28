@@ -10,9 +10,19 @@ thickness = 34
 margin_ends = 0
 radius = 0                     # flat, edge to edge
 concave_edge_corners = false   # no flared corners against the screen edge
+widget_spacing = 16            # gap between widgets (default 6)
 start  = ["launcher", "wallpaper", "workspaces", "claude-sessions"]
-center = ["clock"]
+center = ["date", "clock", "weather"]
 end    = ["media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+# DD-MMM-YYYY, then 24-hour time in the accent color
+[widget.date]
+type = "clock"
+format = "{:%d-%b-%Y}"
+
+[widget.clock]
+format = "{:%H:%M}"
+color = "primary"
 
 # Claude Code sessions and plan usage (plugin enabled in config.toml)
 [widget.claude-sessions]
