@@ -1,20 +1,20 @@
 # dots
 
-Personal dotfiles for a Wayland desktop built on [Hyprland](https://hyprland.org/). Configured for the [Omarchy](https://omarchy.org/) environment but usable standalone.
+Personal dotfiles for a Wayland desktop built on [Umbriel](https://docs.noctalia.dev/umbriel/) (compositor) and [Noctalia](https://docs.noctalia.dev/noctalia/) (desktop shell).
+
+The previous Hyprland + Waybar + Rofi setup is preserved at the `v1` tag.
 
 ## What's included
 
 | Directory | App |
 |-----------|-----|
-| `hypr/` | Hyprland window manager |
-| `umbriel/` | Umbriel compositor (dwindle, themed by Noctalia) |
-| `noctalia/` | Noctalia desktop shell |
-| `waybar/` | Status bar |
-| `rofi/` | App launcher |
+| `umbriel/` | Umbriel compositor, plus the wallpaper script |
+| `noctalia/` | Noctalia shell: bar, launcher, notifications, wallpaper, lock screen |
 | `ghostty/` | Terminal emulator |
+| `nvim/` | Neovim config |
+| `fish/` | Fish shell config and functions |
 | `fastfetch/` | System info display |
 | `fontconfig/` | Font fallback rules |
-| `fish/` | Fish shell config and functions |
 
 ## Setup
 
@@ -23,78 +23,53 @@ Uses [GNU Stow](https://www.gnu.org/software/stow/) to symlink configs into plac
 ```bash
 git clone <repo-url> ~/dots
 cd ~/dots
-stow hypr umbriel noctalia waybar rofi ghostty fastfetch fontconfig fish
+stow umbriel noctalia ghostty nvim fish fastfetch fontconfig
 ```
 
-Each directory is structured so stow symlinks it relative to `$HOME` (e.g. `hypr/.config/hypr/` becomes `~/.config/hypr/`).
+Each directory is structured so stow symlinks it relative to `$HOME` (e.g. `umbriel/.config/umbriel/` becomes `~/.config/umbriel/`).
+
+Then log out and pick the Umbriel session. After editing its config, check it with `umbriel config validate`.
 
 ## Dependencies
 
-### Core desktop
-
 ```bash
-sudo pacman -S hyprland hyprpaper waybar rofi-wayland ghostty stow
-```
+# Desktop
+sudo pacman -S umbriel noctalia ghostty stow
 
-### Terminal and files
+# Shell, editor and tools
+sudo pacman -S fish neovim fastfetch luciole btop wiremix signal-desktop
 
-```bash
-sudo pacman -S fastfetch nautilus jq fish
-```
-
-### Screenshots
-
-```bash
+# Screenshots
 sudo pacman -S grim slurp swappy
-```
 
-### Audio and media
-
-```bash
-sudo pacman -S wireplumber playerctl mpd mpc
-```
-
-### Brightness
-
-```bash
-sudo pacman -S brightnessctl
-```
-
-### Theming
-
-```bash
-sudo pacman -S python-pywal
-```
-
-### Fonts
-
-```bash
+# Fonts
 sudo pacman -S ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
 ```
 
-### AUR packages
-
-These are not in the official repos and require an AUR helper like `yay` or `paru`:
-
-```bash
-yay -S zen-browser signal-desktop wiremix hyprshutdown
-```
+Also needed, from the AUR (or the CachyOS repos where available): `python-pywal16` and `zen-browser-bin`.
 
 ## Keybindings
+
+The main ones; `Super + /` shows the full list.
 
 | Binding | Action |
 |---------|--------|
 | `Super + Return` | Terminal (ghostty) |
-| `Super + Space` | App launcher (rofi) |
-| `Super + E` | File manager (nautilus) |
+| `Super + Space` | App launcher |
+| `Super + Shift + X` | Control center |
+| `Super + ,` | Noctalia settings |
+| `Super + E` | File manager (luciole) |
 | `Super + Shift + B` | Browser (zen-browser) |
 | `Super + Shift + G` | Signal |
-| `Super + W` | Close window |
+| `Super + Q` | Close window |
 | `Super + T` | Toggle float |
 | `Super + F` | Toggle fullscreen |
-| `Super + Shift + W` | Set wallpaper |
+| `Super + O` | Overview |
+| `Super + Shift + W` | Random wallpaper |
 | `Super + Ctrl + A` | Audio mixer (wiremix) |
-| `Super + Ctrl + B` | Restart waybar |
+| `Super + Ctrl + T` | System monitor (btop) |
+| `Super + Ctrl + L` | Lock screen |
+| `Super + Shift + M` | Quit session |
 | `Super + 0-9` | Switch workspace |
 | `Super + Shift + 0-9` | Move window to workspace |
 | `Super + S` | Toggle scratchpad |
@@ -102,4 +77,7 @@ yay -S zen-browser signal-desktop wiremix hyprshutdown
 
 ## Theming
 
-Colors are generated dynamically from the wallpaper using [pywal](https://github.com/dylanaraps/pywal). Running the wallpaper setter (`Super + Shift + W`) regenerates palettes for Hyprland, Waybar, Rofi, and Ghostty automatically.
+Colors come from the wallpaper. `Super + Shift + W` runs `umbriel/.config/umbriel/scripts/set-wallpaper.sh`, which:
+
+1. Sets a random wallpaper through Noctalia, which recolors itself and Umbriel (by generating `~/.config/umbriel/noctalia.toml`, ignored by git).
+2. Runs [pywal](https://github.com/eylles/pywal16) on the same image for Ghostty and Neovim.

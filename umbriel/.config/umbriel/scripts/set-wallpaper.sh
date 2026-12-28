@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pick a wallpaper via Noctalia (which regenerates its own palette from it),
-# then run pywal on the same image so hypr/ghostty/rofi/hyprlock/nvim follow.
+# then run pywal on the same image so ghostty and nvim follow.
 # Usage: set-wallpaper.sh [path]   (no arg = random from Noctalia's directory)
 
 if [[ -n "$1" ]]; then
@@ -14,5 +14,3 @@ WALLPAPER=$(noctalia msg wallpaper-get)
 
 # -n: don't let pywal set the wallpaper itself; Noctalia owns that now.
 wal -i "$WALLPAPER" -n -q --backend "schemer2"
-
-hyprctl reload

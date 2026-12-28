@@ -1,4 +1,4 @@
-# Umbriel config: dwindle + Noctalia, mirroring the Hyprland setup in hypr/.
+# Umbriel config: dwindle + Noctalia.
 # Saved changes apply live. Check with: umbriel config validate
 # Reference: https://docs.noctalia.dev/umbriel/
 # All packaged examples: /usr/share/umbriel/config.toml
@@ -20,10 +20,10 @@ show_cheatsheet = false         # Mod+Slash opens it
 mode = "3840x2160@60"
 position = [0, 0]
 scale = 1.2
-workspaces = "global"           # numbered workspaces, like Hyprland
+workspaces = "global"           # numbered workspaces
 workspace_axis = "horizontal"
 
-# The window you get when running Umbriel nested inside Hyprland.
+# The window you get when running Umbriel nested inside another compositor.
 [output.WL-1]
 workspaces = "global"
 workspace_axis = "horizontal"
@@ -101,7 +101,7 @@ size = 24
 "Mod+Shift+G" = { action = "spawn signal-desktop --password-store=kwallet6", repeat = false }
 "Mod+Ctrl+A" = { action = "spawn ghostty --title=wiremix -e wiremix", repeat = false }
 "Mod+Ctrl+T" = { action = "spawn ghostty --title=btop -e btop", repeat = false }
-"Mod+Shift+W" = { action = "spawn ~/.config/hypr/scripts/set-wallpaper.sh", repeat = false }
+"Mod+Shift+W" = { action = "spawn ~/.config/umbriel/scripts/set-wallpaper.sh", repeat = false }
 "Print" = { action = "spawn grim -g \"$(slurp)\" - | swappy -f -", repeat = false }
 
 # Noctalia
