@@ -21,6 +21,16 @@ wallpaper_scheme = "m3-content"     # try "vibrant" or "faithful" for punchier c
 enable_builtin_templates = true
 builtin_ids = ["umbriel"]           # writes ~/.config/umbriel/noctalia.toml
 
+[shell.panel]
+transparency_mode = "soft"   # solid | soft | glass
+
+# Same 0.9 as ghostty and the bar
+[notification]
+background_opacity = 0.9
+
+[osd]
+background_opacity = 0.9
+
 [hooks]
 # Recolor ghostty and nvim with pywal on any wallpaper change.
 # -n: pywal must not set the wallpaper itself; Noctalia owns that.

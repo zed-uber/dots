@@ -66,11 +66,14 @@ bottom = 10
 border_width = 4
 corner_radius = 10
 
+# Umbriel alone decides what gets blurred. Otherwise GTK 4 apps such as Ghostty
+# cancel the blur rules below by registering for blur without requesting any.
 [appearance.blur]
 enabled = true
+client_requests = false
 optimized = true
 passes = 2
-radius = 3
+radius = 4
 noise = 0.02
 
 

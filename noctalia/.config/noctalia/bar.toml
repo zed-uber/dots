@@ -10,6 +10,7 @@ thickness = 34
 margin_ends = 0
 radius = 0                     # flat, edge to edge
 concave_edge_corners = false   # no flared corners against the screen edge
+background_opacity = 0.9       # matches ghostty; umbriel blurs behind it
 widget_spacing = 16            # gap between widgets (default 6)
 start  = ["launcher", "wallpaper", "workspaces", "claude-sessions"]
 center = ["date", "clock", "weather"]
