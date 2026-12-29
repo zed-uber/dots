@@ -21,6 +21,11 @@ wallpaper_scheme = "m3-content"     # try "vibrant" or "faithful" for punchier c
 enable_builtin_templates = true
 builtin_ids = ["umbriel"]           # writes ~/.config/umbriel/noctalia.toml
 
+[hooks]
+# Recolor ghostty and nvim with pywal on any wallpaper change.
+# -n: pywal must not set the wallpaper itself; Noctalia owns that.
+wallpaper_changed = 'wal -i "$NOCTALIA_WALLPAPER_PATH" -n -q --backend schemer2'
+
 [location]
 auto_locate = true         # approximate, from IP; keeps the city out of this public repo
 

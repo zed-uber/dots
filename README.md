@@ -8,7 +8,7 @@ The previous Hyprland + Waybar + Rofi setup is preserved at the `v1` tag.
 
 | Directory | App |
 |-----------|-----|
-| `umbriel/` | Umbriel compositor, plus the wallpaper script |
+| `umbriel/` | Umbriel compositor |
 | `noctalia/` | Noctalia shell: bar, launcher, notifications, wallpaper, lock screen |
 | `ghostty/` | Terminal emulator |
 | `nvim/` | Neovim config |
@@ -89,7 +89,7 @@ The main ones; `Super + /` shows the full list.
 
 ## Theming
 
-Colors come from the wallpaper. `Super + Shift + W` runs `umbriel/.config/umbriel/scripts/set-wallpaper.sh`, which:
+Colors come from the wallpaper. Change it with `Super + Shift + W` (random) or the wallpaper widget in the bar. On every change:
 
-1. Sets a random wallpaper through Noctalia, which recolors itself and Umbriel (by generating `~/.config/umbriel/noctalia.toml`, ignored by git).
-2. Runs [pywal](https://github.com/eylles/pywal16) on the same image for Ghostty and Neovim.
+1. Noctalia recolors itself and Umbriel (by generating `~/.config/umbriel/noctalia.toml`, ignored by git).
+2. The `wallpaper_changed` hook in `noctalia/.config/noctalia/config.toml` runs [pywal](https://github.com/eylles/pywal16) on the same image for Ghostty and Neovim.
