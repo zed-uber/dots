@@ -36,6 +36,17 @@ background_opacity = 0.9
 # -n: pywal must not set the wallpaper itself; Noctalia owns that.
 wallpaper_changed = 'wal -i "$NOCTALIA_WALLPAPER_PATH" -n -q --backend schemer2'
 
+# Seconds without input; both count from the last activity
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 600              # lock after 10 minutes
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 1200             # screen off after 20 minutes
+
 [location]
 auto_locate = true         # approximate, from IP; keeps the city out of this public repo
 
