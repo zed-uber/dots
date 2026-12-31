@@ -54,4 +54,4 @@ auto_locate = true         # approximate, from IP; keeps the city out of this pu
 unit = "imperial"          # metric | imperial
 
 [plugins]
-enabled = ["lfdominguez/claude-sessions"]
+enabled = ["lfdominguez/claude-sessions", "rylos/remmina"]
