@@ -1,6 +1,6 @@
 # dots
 
-Personal dotfiles for a Wayland desktop built on [Umbriel](https://docs.noctalia.dev/umbriel/) (compositor) and [Noctalia](https://docs.noctalia.dev/noctalia/) (desktop shell).
+Personal dotfiles for a Wayland desktop built on [Umbriel](https://docs.noctalia.dev/umbriel/) (compositor) and [Pollen](https://pollendesktop.com/docs/) (desktop shell).
 
 The previous Hyprland + Waybar + Rofi setup is preserved at the `v1` tag.
 
@@ -9,7 +9,8 @@ The previous Hyprland + Waybar + Rofi setup is preserved at the `v1` tag.
 | Directory | App |
 |-----------|-----|
 | `umbriel/` | Umbriel compositor |
-| `noctalia/` | Noctalia shell: bar, launcher, notifications, wallpaper, lock screen |
+| `pollen/` | Pollen desktop: bar, launcher, notifications, wallpaper, idle |
+| `noctalia/` | Noctalia shell: the previous desktop shell, no longer started by Umbriel |
 | `ghostty/` | Terminal emulator |
 | `nvim/` | Neovim config |
 | `fish/` | Fish shell config and functions |
@@ -23,14 +24,16 @@ Uses [GNU Stow](https://www.gnu.org/software/stow/) to symlink configs into plac
 ```bash
 git clone <repo-url> ~/dots
 cd ~/dots
-stow umbriel noctalia ghostty nvim fish fastfetch fontconfig
+stow umbriel pollen ghostty nvim fish fastfetch fontconfig
 ```
 
 Each directory is structured so stow symlinks it relative to `$HOME` (e.g. `umbriel/.config/umbriel/` becomes `~/.config/umbriel/`).
 
-Then log out and pick the Umbriel session. After editing its config, check it with `umbriel config validate`.
+Then log out and pick the Pollen session. After editing a config, check it with `umbriel config validate` or `pollen-desktop config validate`.
 
 ### Noctalia plugins
+
+Only needed if you go back to Noctalia; these have no Pollen version yet.
 
 Enabled plugins are listed in `noctalia/.config/noctalia/config.toml`, but may need downloading once on a new machine. From inside the session, run:
 
@@ -46,10 +49,10 @@ The bar layout and widgets live in `bar.toml`, next to `config.toml`. Check both
 
 ```bash
 # Desktop
-sudo pacman -S umbriel noctalia ghostty stow jq curl
+sudo pacman -S ghostty stow jq curl
 
 # Shell, editor and tools
-sudo pacman -S fish neovim fastfetch luciole btop wiremix signal-desktop
+sudo pacman -S fish neovim fastfetch btop wiremix signal-desktop
 
 # Screenshots
 sudo pacman -S grim slurp swappy
@@ -58,7 +61,7 @@ sudo pacman -S grim slurp swappy
 sudo pacman -S ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
 ```
 
-Also needed, from the AUR (or the CachyOS repos where available): `python-pywal16` and `zen-browser-bin`.
+Also needed, from the AUR (or the CachyOS repos where available): `pollen-git` (includes Umbriel and Luciole, and replaces their separate packages), `python-pywal16` and `zen-browser-bin`.
 
 ## Keybindings
 
@@ -69,7 +72,7 @@ The main ones; `Super + /` shows the full list.
 | `Super + Return` | Terminal (ghostty) |
 | `Super + Space` | App launcher |
 | `Super + Shift + X` | Control center |
-| `Super + ,` | Noctalia settings |
+| `Super + ,` | Pollen settings |
 | `Super + E` | File manager (luciole) |
 | `Super + Shift + B` | Browser (zen-browser) |
 | `Super + Shift + G` | Signal |
@@ -91,5 +94,5 @@ The main ones; `Super + /` shows the full list.
 
 Colors come from the wallpaper. Change it with `Super + Shift + W` (random) or the wallpaper widget in the bar. On every change:
 
-1. Noctalia recolors itself and Umbriel (by generating `~/.config/umbriel/noctalia.toml`, ignored by git).
-2. The `wallpaper_changed` hook in `noctalia/.config/noctalia/config.toml` runs [pywal](https://github.com/eylles/pywal16) on the same image for Ghostty and Neovim.
+1. Pollen recolors itself and Umbriel (by generating `~/.config/umbriel/pollen-theme.toml`, ignored by git).
+2. The `wallpaper_changed` hook in `pollen/.config/pollen/config.toml` runs [pywal](https://github.com/eylles/pywal16) on the same image for Ghostty and Neovim.

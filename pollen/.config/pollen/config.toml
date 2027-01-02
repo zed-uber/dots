@@ -1,0 +1,51 @@
+# Minimal overrides — everything else uses Pollen defaults.
+# Pollen merges every *.toml in this folder alphabetically; changes made in
+# Settings land in ~/.local/state/pollen/pollen.toml and win over these files.
+# Check with: pollen-desktop config validate
+# Full reference: https://pollendesktop.com/docs/reference/pollen/
+
+[wallpaper]
+fill_mode = "crop"
+directory = "~/Pictures/wallpapers"
+
+[wallpaper.automation]
+enabled = false            # change wallpaper manually
+
+[theme]
+mode             = "dark"           # dark | light | auto
+source           = "wallpaper"      # derive palette from the current wallpaper
+wallpaper_scheme = "m3-content"     # list them: pollen-theme <image> --preview-schemes
+# No template needed for Umbriel: Pollen always writes its colors to
+# ~/.config/umbriel/pollen-theme.toml
+
+# Bars and attached panels share one style. Same 0.9 as ghostty.
+[shell.material]
+background_opacity = 0.9
+
+# Floating panels (launcher, clipboard)
+[shell.panel]
+background_opacity = 0.9
+
+[notification]
+background_opacity = 0.9
+
+[osd]
+background_opacity = 0.9
+
+[hooks]
+# Recolor ghostty and nvim with pywal on any wallpaper change.
+# -n: pywal must not set the wallpaper itself; Pollen owns that.
+wallpaper_changed = ['wal -i "$POLLEN_DESKTOP_WALLPAPER_PATH" -n -q --backend schemer2']
+
+# Seconds without input; both count from the last activity
+[idle.behavior.lock]
+enabled = true
+timeout = 600              # lock after 10 minutes
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 1200             # screen off after 20 minutes
+
+# Location is set in Settings, which keeps the city out of this public repo.
+[weather]
+unit = "imperial"          # metric | imperial
